@@ -59,6 +59,8 @@ A public API change ships its documentation in the same pull request: README
 and CHANGELOG updated. Docstrings, component annotations and code comments
 follow
 [`docs/contributing/standards/code-documentation.md`](docs/contributing/standards/code-documentation.md).
+The pages under `docs/` follow
+[`docs/contributing/standards/documentation.md`](docs/contributing/standards/documentation.md).
 If the repository builds documentation, it builds clean. The README is written
 for someone deciding whether to install this, and its links are absolute so
 they resolve on the package index as well as on the repository page.

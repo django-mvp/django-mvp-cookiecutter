@@ -15,7 +15,13 @@ requires-python = ">=3.12,<4.0"
 # markup sits inside django-mvp's layout primitives and reads its colours from
 # the theme django-mvp supplies. Without it, whatever this renders arrives on
 # an unstyled page.
-dependencies = ["django>=5.2", "django-mvp>={{ cookiecutter._django_mvp_floor }}"]
+# Capped below the next minor: while django-mvp is 0.x a minor release can move
+# the application shell, and a resolver should refuse one this package was never
+# tested against rather than let the break show when a page renders.
+dependencies = [
+    "django>=5.2",
+    "django-mvp>={{ cookiecutter._django_mvp_floor }},<{{ cookiecutter._django_mvp_floor.split('.')[0] }}.{{ cookiecutter._django_mvp_floor.split('.')[1] | int + 1 }}",
+]
 keywords = ["django", "django-mvp", "cotton"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -131,7 +137,7 @@ extension = "html"
 [tool.ruff]
 extend = "ruff-base.toml"
 
-[tool.ruff.lint.per-file-ignores]
+[tool.ruff.lint.extend-per-file-ignores]
 "tests/*" = ["S101", "S105", "S106", "B017", "A001", "RUF059"]
 # The demo project is a demonstration target, never deployed: its settings
 # carry a literal SECRET_KEY on purpose.

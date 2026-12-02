@@ -12,6 +12,9 @@ start at `0.0.1` whatever version generated them.
 
 ### Changed
 
+- A generated package requires django-mvp 0.42.1 or later and below 0.43, and
+  uses the shared toolchain at v0.7.0. The requirement is generated from the
+  floor in `cookiecutter.json`, so raising the floor raises the cap with it.
 - This repository builds and develops with uv instead of Poetry. Contributors
   run `uv sync` and `uv run pytest`, and CI installs from `uv.lock`.
 - A generated package builds and develops with uv too. Its `pyproject.toml`
@@ -26,6 +29,17 @@ start at `0.0.1` whatever version generated them.
 
 ### Fixed
 
+- A generated package starts on django-mvp 0.42. Its demo project now installs
+  `mvp_layout` (the navbar's layout toggle was a missing template),
+  installs `object_preferences`, adds `mvp.middleware.PreferencesMiddleware`
+  below the authentication middleware, and has a `demo.User` model built on
+  `mvp.models.PreferencesMixin` with its first migration. Before, `manage.py
+  check` failed with `mvp.E004` and warned `mvp.W006`.
+- A generated package's suite runs Django's system checks, warnings included,
+  so a demo project that no longer configures what django-mvp requires fails
+  its tests instead of passing them.
+- The generated `docs/contributing/standards/testing.md` is the current copy,
+  and `documentation.md` is now generated beside it. The constitution links it.
 - A generated package starts again. Its demo settings loaded
   `crispy_tailwind`, which django-mvp stopped installing in 0.26.0, so Django
   failed while loading with `ModuleNotFoundError` and no test ran. The demo

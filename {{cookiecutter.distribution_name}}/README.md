@@ -5,9 +5,11 @@
 [![Publish](https://github.com/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }}/actions/workflows/publish.yml/badge.svg)](https://github.com/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }}/actions/workflows/publish.yml)
 [![codecov](https://codecov.io/gh/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }}/branch/main/graph/badge.svg)](https://codecov.io/gh/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }})
 [![PyPI](https://img.shields.io/pypi/v/{{ cookiecutter.distribution_name }})](https://pypi.org/project/{{ cookiecutter.distribution_name }}/)
+[![Development status](https://img.shields.io/pypi/status/{{ cookiecutter.distribution_name }})](https://pypi.org/project/{{ cookiecutter.distribution_name }}/)
 [![Python](https://img.shields.io/pypi/pyversions/{{ cookiecutter.distribution_name }})](https://pypi.org/project/{{ cookiecutter.distribution_name }}/)
 [![Django](https://img.shields.io/pypi/djversions/{{ cookiecutter.distribution_name }})](https://pypi.org/project/{{ cookiecutter.distribution_name }}/)
 [![License](https://img.shields.io/github/license/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }})](https://github.com/{{ cookiecutter._github_owner }}/{{ cookiecutter.distribution_name }}/blob/main/LICENSE)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 {{ cookiecutter.description }}
 

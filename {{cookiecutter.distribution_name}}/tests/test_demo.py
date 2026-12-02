@@ -5,11 +5,22 @@
 
 {% if cookiecutter.browser_tests == "yes" %}import pytest
 {% endif %}from django.conf import settings
+from django.core.management import call_command
 from django.shortcuts import resolve_url
 from django.urls import reverse
 
 # The address a page guarded by LoginRequiredMixin sends an anonymous visitor to.
 SIGN_IN_URL = resolve_url(settings.LOGIN_URL)
+
+
+class TestSystemChecks:
+    def test_the_demo_project_passes_them(self, db) -> None:
+        # django-mvp registers checks for what a project must configure: the
+        # user model, the middleware, the installed apps. A page can render
+        # while one of them fails, and a new django-mvp release adds more, so
+        # warnings fail here too. The model checks ask the database what it
+        # supports, which is why this takes `db`.
+        call_command("check", fail_level="WARNING")
 
 
 class TestSignIn:

@@ -64,6 +64,7 @@ class TestGeneratedLayout:
             "docs/agents/issue-tracker.md",
             "docs/agents/triage-labels.md",
             "docs/contributing/standards/testing.md",
+            "docs/contributing/standards/documentation.md",
             "docs/contributing/standards/code-documentation.md",
             "docs/contributing/standards/django.md",
             ".github/dependabot.yml",
@@ -74,6 +75,8 @@ class TestGeneratedLayout:
             ".github/workflows/publish.yml",
             ".github/workflows/auto-merge-dependabot.yml",
             "demo/settings.py",
+            "demo/models.py",
+            "demo/migrations/0001_initial.py",
             "demo/urls.py",
             "demo/views.py",
             "demo/menus.py",
@@ -178,7 +181,12 @@ class TestNothingIsLeftUnrendered:
     def test_the_standards_documents_are_copied_unrendered(
         self, generated: Path
     ) -> None:
-        for name in ("testing.md", "code-documentation.md", "django.md"):
+        for name in (
+            "testing.md",
+            "documentation.md",
+            "code-documentation.md",
+            "django.md",
+        ):
             relative_path = Path("docs/contributing/standards") / name
             source = TEMPLATE / "{{cookiecutter.distribution_name}}" / relative_path
             assert (generated / relative_path).read_text() == source.read_text()
@@ -373,6 +381,21 @@ class TestPinsAreConsistent:
             for line in text.splitlines():
                 if "django-mvp/shared" in line and "@" in line:
                     assert f"@{tag}" in line, f"{path.name}: {line.strip()}"
+
+    def test_django_mvp_is_capped_below_the_next_minor(self, generated: Path) -> None:
+        # Floor 0.42.1 reads `>=0.42.1,<0.43`. Uncapped, a resolver installs a
+        # django-mvp release this package was never tested against.
+        import tomllib
+
+        floor = json.loads((TEMPLATE / "cookiecutter.json").read_text())[
+            "_django_mvp_floor"
+        ]
+        major, minor, _ = floor.split(".")
+        pyproject = tomllib.loads((generated / "pyproject.toml").read_text())
+        assert (
+            f"django-mvp>={floor},<{major}.{int(minor) + 1}"
+            in pyproject["project"]["dependencies"]
+        )
 
     def test_the_changelog_has_no_version_heading(self, generated: Path) -> None:
         # Tag Release fires on any push touching pyproject.toml, and only the

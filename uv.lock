@@ -219,9 +219,9 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "cookiecutter", specifier = ">=2.6,<3.0" },
-    { name = "pytest", specifier = ">=8.3,<9.0" },
+    { name = "pytest", specifier = ">=8.3,<10.0" },
     { name = "pyyaml", specifier = ">=6.0,<7.0" },
-    { name = "ruff", specifier = ">=0.14,<0.15" },
+    { name = "ruff", specifier = ">=0.14,<0.18" },
 ]
 
 [[package]]

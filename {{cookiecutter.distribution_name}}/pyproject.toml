@@ -68,12 +68,6 @@ include = ["/{{ cookiecutter.import_name }}", "/README.md", "/LICENSE"]
 # pytest, pytest-django, pytest-xdist, factory-boy, coverage and django-stubs.
 dev = [
     "mvp-shared[dev,test]",
-{%- if cookiecutter.browser_tests == "yes" %}
-    # Some guarantees can only be measured in a real browser: a resolved height,
-    # a computed colour, an element that moves when the window does. Rendered
-    # markup cannot answer any of them.
-    "pytest-playwright>=0.5",
-{%- endif %}
 ]
 
 [tool.uv.sources]

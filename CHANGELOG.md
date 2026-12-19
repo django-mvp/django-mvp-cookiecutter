@@ -29,6 +29,10 @@ start at `0.0.1` whatever version generated them.
 
 ### Fixed
 
+- A package generated with browser tests no longer lists `pytest-playwright`
+  in its dev group. The shared toolchain's test extra already requires it
+  within a range, so Dependabot raised the looser direct entry past that range
+  and its update failed as unsolvable.
 - A generated package starts on django-mvp 0.42. Its demo project now installs
   `mvp_layout` (the navbar's layout toggle was a missing template),
   installs `object_preferences`, adds `mvp.middleware.PreferencesMiddleware`

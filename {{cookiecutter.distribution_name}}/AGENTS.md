@@ -88,13 +88,22 @@ resolve renders as empty output rather than raising, so renaming the directory
 breaks every tag in it without an error anywhere. `tests/test_smoke.py`
 asserts the directory exists for that reason.
 
+## Changelog
+
+Record each change as a file in `changelog.d/`, named
+`<yyyymmdd>_<hhmmss>_<short-name>.md`, with one `### Added`, `### Changed`,
+`### Deprecated`, `### Removed`, `### Fixed` or `### Security` heading and
+bullets that say what changed for the user. `changelog.d/README.md` has an
+example. Never edit `CHANGELOG.md`: Prepare Release writes it from the files.
+
 ## Releasing
 
 Releases run through the shared release flow, never by hand and never by
 pushing a tag.
 
 1. Dispatch **Prepare Release** with a bump level. It opens a pull request
-   carrying the version bump and the CHANGELOG section.
+   carrying the version bump. It collects the files in `changelog.d/` into a
+   section for the new version in `CHANGELOG.md` and deletes them.
 2. Merging that pull request is the release decision. **Tag Release** then cuts
    the tag and the GitHub Release from the merge commit.
 3. **Publish** uploads to PyPI through trusted publishing. PyPI binds its
@@ -105,8 +114,8 @@ pushing a tag.
 three steps.
 
 **Tag Release skips a version with no matching CHANGELOG section**, which is
-what stops the seed version being cut as a release. Leave it under
-`## [Unreleased]` until Prepare Release promotes it: writing a `## [0.0.1]`
+what stops the seed version being cut as a release. Leave the seed entry in
+`changelog.d/` until Prepare Release collects it: writing a `## [0.0.1]`
 heading by hand makes the next push to `pyproject.toml` tag and release it.
 
 Two things are needed before the first release: a PyPI trusted publisher for

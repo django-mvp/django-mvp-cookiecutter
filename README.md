@@ -59,6 +59,7 @@ generating — it is your repository at that point.
 │   ├── contributing/       the testing, documentation, code-documentation and Django standards
 │   └── ROADMAP.md
 ├── .github/workflows/      build, tests, and the three-step release flow
+├── changelog.d/            one file per unreleased change, collected at release
 ├── AGENTS.md CONTEXT.md GOALS.md CONSTITUTION.md README.md CHANGELOG.md
 └── pyproject.toml uv.lock codecov.yml ruff-base.toml .pre-commit-config.yaml
 ```
@@ -92,3 +93,13 @@ to one release tag. Two things keep that honest:
 ## License
 
 MIT.
+
+## Contributing: the changelog
+
+Record each change as a file in `changelog.d/`, named
+`<yyyymmdd>_<hhmmss>_<short-name>.md`, under one `### Added`, `### Changed`,
+`### Deprecated`, `### Removed`, `### Fixed` or `### Security` heading. Never
+edit `CHANGELOG.md`: two pull requests that each add a file do not conflict.
+`uvx --from "scriv[toml]" scriv create` writes one, and
+`uvx --from "scriv[toml]" scriv collect --version <version>` moves the files
+into a version section of `CHANGELOG.md` when this template is released.

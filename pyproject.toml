@@ -29,6 +29,14 @@ dev = [
     "ruff>=0.14,<0.18",
 ]
 
+[tool.scriv]
+format = "md"
+fragment_directory = "changelog.d"
+categories = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"]
+md_header_level = "2"
+md_html_anchors = false
+entry_title_template = "[v{{ version }}] - {{ date.strftime('%Y-%m-%d') }}"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]

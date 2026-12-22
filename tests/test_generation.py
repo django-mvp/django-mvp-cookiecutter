@@ -5,6 +5,7 @@
 
 import json
 import subprocess
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -52,6 +53,7 @@ class TestGeneratedLayout:
             "CONTEXT.md",
             "GOALS.md",
             "CHANGELOG.md",
+            "changelog.d/README.md",
             "LICENSE",
             "manage.py",
             "codecov.yml",
@@ -109,8 +111,6 @@ class TestGeneratedLayout:
 
     def test_the_demo_project_is_not_packaged(self, generated: Path) -> None:
         # An exact list: a second entry here reaches every install.
-        import tomllib
-
         pyproject = tomllib.loads((generated / "pyproject.toml").read_text())
         assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == [
             "mvp_example"
@@ -273,6 +273,7 @@ class TestNoPrivateToolConfig:
                 "mypy",
                 "pytest",
                 "ruff",
+                "scriv",
                 "uv",
             ]
 
@@ -403,3 +404,69 @@ class TestPinsAreConsistent:
         changelog = (generated / "CHANGELOG.md").read_text()
         assert "## [Unreleased]" in changelog
         assert "## [0.0.1]" not in changelog
+
+
+class TestGeneratedChangelogFragments:
+    """A generated package records changes as files in changelog.d/."""
+
+    def test_the_changelog_starts_with_nothing_under_unreleased(
+        self, generated: Path
+    ) -> None:
+        lines = (generated / "CHANGELOG.md").read_text().split("## [Unreleased]")
+        assert len(lines) == 2
+        assert lines[1].strip() == ""
+
+    def test_the_seed_entry_is_a_fragment(self, generated: Path) -> None:
+        fragments = [
+            path
+            for path in (generated / "changelog.d").glob("*.md")
+            if path.name != "README.md"
+        ]
+        assert len(fragments) == 1
+        assert fragments[0].read_text().startswith("### Added\n")
+
+    def test_scriv_writes_markdown_into_changelog_d(self, generated: Path) -> None:
+        pyproject = tomllib.loads((generated / "pyproject.toml").read_text())
+        scriv = pyproject["tool"]["scriv"]
+        assert scriv["format"] == "md"
+        assert scriv["fragment_directory"] == "changelog.d"
+        assert scriv["categories"] == [
+            "Added",
+            "Changed",
+            "Deprecated",
+            "Removed",
+            "Fixed",
+            "Security",
+        ]
+        assert scriv["entry_title_template"] == (
+            "[v{{ version }}] - {{ date.strftime('%Y-%m-%d') }}"
+        )
+
+    def test_the_contributor_docs_say_to_add_a_fragment(self, generated: Path) -> None:
+        agents = (generated / "AGENTS.md").read_text()
+        assert "Record each change as a file in `changelog.d/`" in agents
+        assert "Never edit `CHANGELOG.md`" in agents
+        readme = (generated / "changelog.d/README.md").read_text()
+        assert "Never edit `CHANGELOG.md`" in readme
+
+    def test_no_doc_tells_a_contributor_to_write_under_unreleased(
+        self, generated: Path
+    ) -> None:
+        for name in ("AGENTS.md", "CONSTITUTION.md", "README.md"):
+            text = (generated / name).read_text()
+            assert "CHANGELOG updated" not in text, name
+            assert "README and CHANGELOG" not in text, name
+
+    def test_pull_requests_start_checks_when_a_draft_is_marked_ready(
+        self, generated: Path
+    ) -> None:
+        for name in ("build.yml", "tests.yml"):
+            text = (generated / ".github/workflows" / name).read_text()
+            assert "reopened, ready_for_review" in text, name
+
+    def test_the_workflows_call_a_shared_release_that_collects_fragments(
+        self, generated: Path
+    ) -> None:
+        # Fragment collection arrived in shared v0.8.0.
+        text = (generated / ".github/workflows/prepare-release.yml").read_text()
+        assert "prepare-release.yml@v0.8.0" in text

@@ -56,7 +56,7 @@ fast-lane work.
 ### Article VI — Documentation
 
 A public API change ships its documentation in the same pull request: README
-and CHANGELOG updated. Docstrings, component annotations and code comments
+updated and a changelog fragment added. Docstrings, component annotations and code comments
 follow
 [`docs/contributing/standards/code-documentation.md`](docs/contributing/standards/code-documentation.md).
 The pages under `docs/` follow
@@ -167,7 +167,7 @@ hierarchy built for a second implementation that does not exist.
 ### Article XI — Compatibility
 
 The public API is semver-stable. A deprecation lives one minor version with a
-warning before it is removed, and the CHANGELOG says what replaces it.
+warning before it is removed, and its changelog fragment says what replaces it.
 
 ### Article XII — Scope
 
@@ -183,8 +183,8 @@ Read at planning and at review; applies to every change.
 
 - Test coverage: **project ≥ 90%, patch ≥ 85%** — `codecov.yml` is the
   reference. These are floors with a small tolerance, not a ratchet to 100%.
-- Every public API change updates README and CHANGELOG in the same pull
-  request.
+- Every public API change updates README and adds a changelog fragment in the
+  same pull request.
 - Lint, type-check, and `deptry` pass.
 - The package builds and its metadata is valid; the README renders on the
   package index; the public API honours the deprecation policy.

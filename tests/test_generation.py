@@ -250,10 +250,24 @@ class TestBrowserTests:
         )
 
         pyproject = (generated / "pyproject.toml").read_text()
-        assert "pytest-playwright" in pyproject
         assert "DJANGO_ALLOW_ASYNC_UNSAFE=1" in pyproject
 
         assert "def chromium" in (generated / "tests/conftest.py").read_text()
+
+    def test_they_add_no_second_pytest_playwright_requirement(
+        self, tmp_path: Path
+    ) -> None:
+        # The shared test extra already requires pytest-playwright within a
+        # range. A looser direct entry is one Dependabot raises past that range,
+        # and the update then fails as unsolvable.
+        import tomllib
+
+        generated = generate(tmp_path, browser_tests="yes")
+        dev = tomllib.loads((generated / "pyproject.toml").read_text())[
+            "dependency-groups"
+        ]["dev"]
+
+        assert not [entry for entry in dev if entry.startswith("pytest-playwright")]
 
 
 class TestNoPrivateToolConfig:

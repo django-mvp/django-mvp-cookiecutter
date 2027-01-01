@@ -49,6 +49,7 @@ class TestGeneratedLayout:
             "pyproject.toml",
             "README.md",
             "CONSTITUTION.md",
+            "CONTRIBUTING.md",
             "AGENTS.md",
             "CONTEXT.md",
             "GOALS.md",
@@ -398,7 +399,7 @@ class TestPinsAreConsistent:
                     assert f"@{tag}" in line, f"{path.name}: {line.strip()}"
 
     def test_django_mvp_is_capped_below_the_next_minor(self, generated: Path) -> None:
-        # Floor 0.42.1 reads `>=0.42.1,<0.43`. Uncapped, a resolver installs a
+        # Floor 0.54.0 reads `>=0.54.0,<0.55`. Uncapped, a resolver installs a
         # django-mvp release this package was never tested against.
         import tomllib
 

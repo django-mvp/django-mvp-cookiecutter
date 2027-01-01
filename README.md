@@ -60,12 +60,15 @@ generating — it is your repository at that point.
 │   └── ROADMAP.md
 ├── .github/workflows/      build, tests, and the three-step release flow
 ├── changelog.d/            one file per unreleased change, collected at release
-├── AGENTS.md CONTEXT.md GOALS.md CONSTITUTION.md README.md CHANGELOG.md
+├── AGENTS.md CONTEXT.md GOALS.md CONSTITUTION.md CONTRIBUTING.md README.md CHANGELOG.md
 └── pyproject.toml uv.lock codecov.yml ruff-base.toml .pre-commit-config.yaml
 ```
 
 `CONSTITUTION.md` arrives filled in: the standards apply to every package built
 this way, and articles XI onward are yours to write.
+
+`CONTRIBUTING.md` arrives complete except for its "What we accept" section,
+which is a placeholder for the package author to fill in before the first release.
 
 `AGENTS.md`, `CONTEXT.md`, `GOALS.md`, `docs/ROADMAP.md` and `README.md` arrive
 as shells — the headings and the house style, with a note in each section

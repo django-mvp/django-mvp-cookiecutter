@@ -31,14 +31,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.sites",
     "django.contrib.staticfiles",
-    "mvp",
-    # The layout components django-mvp's navbar and sidebar are built from.
-    "mvp_layout",
     # Where django-mvp keeps each person's display preferences.
     "object_preferences",
-    # The components django-mvp's own templates are built from. Below "mvp",
-    # so a component both of them have is django-mvp's.
+    "mvp",
+    # The components django-mvp's own templates are built from. Directly below
+    # "mvp", so a component both of them have is django-mvp's.
     "daisy_cotton",
+    # The layout the card, the dialog and the sheet are stacked with.
+    "mvp_layout",
     "easy_icons",
     "crispy_forms",
     "mvp_forms",
@@ -112,12 +112,10 @@ LOGOUT_REDIRECT_URL = "/"
 CRISPY_ALLOWED_TEMPLATE_PACKS = ["daisyui"]
 CRISPY_TEMPLATE_PACK = "daisyui"
 
-# Which class draws the sidebar tree declared in demo/menus.py, and which draws
-# the dock shown below the sidebar breakpoint.
+# Which class draws the sidebar tree declared in demo/menus.py.
 FLEX_MENUS = {
     "renderers": {
         "sidebar": "mvp.renderers.SidebarRenderer",
-        "dock": "mvp.renderers.MobileFooterNavRenderer",
     },
     "log_url_failures": DEBUG,
 }
